@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Змеи и лестницы — Закон Ома (8 класс, адаптивная версия)</title>
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    --bg-main: #eef3fa;
+    --bg-deep: #dbe6f5;
+    --panel: #ffffff;
+    --panel-deep: #f4f8fd;
+    --border: #b8c8dd;
+    --border-light: #d0dce9;
+    --accent: #e6a800;
+    --accent-orange: #f08c00;
+    --text: #1f2a3a;
+    --text-dim: #3a4a60;
+    --text-muted: #6b7f99;
+    --btn-min: 48px;
+    --font-base: 17px;
+
+    --board-bg: radial-gradient(circle at 50% 50%, #f4f8fd, #e4ecf7);
+    --board-border: #d0dce9;
+    --title-color: #b07d00;
+    --title-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    --panel-shadow: 0 0 0 3px var(--border-light), 0 14px 40px rgba(60,90,130,0.2);
+    --board-shadow: 0 0 0 4px var(--border), 0 18px 50px rgba(60,90,130,0.25);
+    --modal-bg: #ffffff;
+    --modal-shadow: 0 0 0 4px var(--accent), 0 20px 60px rgba(30,50,80,0.35);
+    --modal-head-bg: #fff7e0;
+    --modal-head-color: #5a4000;
+    --modal-head-border: 3px solid var(--accent);
+    --q-color: #7a5400;
+    --close-bg: rgba(0,0,0,0.08);
+    --close-color: #5a4000;
+    --close-hover: rgba(0,0,0,0.16);
+    --answer-bg: var(--panel-deep);
+    --answer-letter-bg: #e4ecf7;
+    --answer-letter-color: #1f5fa8;
+    --answer-hover-bg: #fff7e0;
+    --feedback-ok-bg: #e8f8ef;
+    --feedback-ok-color: #0b5c39;
+    --feedback-no-bg: #fff3d6;
+    --feedback-no-color: #7a5400;
+    --move-info-color: #1f5fa8;
+    --win-bg: #fff3c4;
+    --win-color: #7a5400;
+    --win-border: 2px solid var(--accent);
+    --win-shadow: 0 0 16px rgba(230,168,0,0.4);
+    --dice-bg: #ffffff;
+    --dice-color: var(--text);
+    --dice-shadow: 0 0 0 3px var(--accent), 0 0 16px rgba(230,168,0,0.3), inset 0 -3px 0 rgba(0,0,0,0.08);
+    --pc-selected-shadow: 0 0 12px rgba(240,140,0,0.5);
+    --a11y-state-bg: var(--border-light);
+    --a11y-state-color: var(--text-muted);
+    --player-row-bg: var(--panel-deep);
+    --player-row-active-bg: #fff7e0;
+    --player-row-active-shadow: 0 0 10px rgba(230,168,0,0.3);
+    --ppos-color: #8a5e00;
+    --battery-bg: #4a5568;
+    --battery-shadow: 0 0 18px 5px rgba(230,168,0,0.45);
+    --battery-border: 2px solid #2d3748;
+    --wire-shadow: #b8c8dd;
+    --wire-main: #8fa8c4;
+    --bulb-glow-opacity: 0.4;
+    --modal-backdrop-bg: rgba(30,50,80,0.45);
+    --star-number-color: #000000;
+    --star-number-shadow: 0 1px 1px rgba(255,255,255,0.7);
+  }
+
+  body.dark-theme {
+    --bg-main: #1a1f2e;
+    --bg-deep: #0a0d14;
+    --panel: #2a3142;
+    --panel-deep: #1a1f2e;
+    --border: #3d4557;
+    --border-light: #4d566b;
+    --accent: #ffd60a;
+    --accent-orange: #ff9500;
+    --text: #e0e6f0;
+    --text-dim: #c9d4e0;
+    --text-muted: #8aa0c8;
+
+    --board-bg: radial-gradient(circle at 50% 50%, rgba(40,50,70,0.6), rgba(10,13,20,0.9));
+    --board-border: transparent;
+    --title-color: #ffd60a;
+    --title-shadow: 0 0 12px rgba(255,214,10,0.6), 0 2px 4px #000;
+    --panel-shadow: 0 0 0 3px var(--border-light), 0 14px 40px rgba(0,0,0,0.7);
+    --board-shadow: 0 0 0 4px var(--border), 0 18px 50px rgba(0,0,0,0.8);
+    --modal-bg: linear-gradient(160deg, #222838, #151a26);
+    --modal-shadow: 0 0 0 4px var(--accent), 0 20px 60px rgba(0,0,0,0.8);
+    --modal-head-bg: #1a1f2e;
+    --modal-head-color: #ffffff;
+    --modal-head-border: 2px solid var(--accent);
+    --q-color: #ffd60a;
+    --close-bg: rgba(255,255,255,0.15);
+    --close-color: #ffffff;
+    --close-hover: rgba(255,255,255,0.35);
+    --answer-bg: var(--panel-deep);
+    --answer-letter-bg: var(--panel);
+    --answer-letter-color: #8fd0ff;
+    --answer-hover-bg: var(--panel);
+    --feedback-ok-bg: rgba(46,158,91,0.2);
+    --feedback-ok-color: #8be0a8;
+    --feedback-no-bg: rgba(255,149,0,0.15);
+    --feedback-no-color: #ffd89a;
+    --move-info-color: #8fd0ff;
+    --win-bg: var(--accent);
+    --win-color: var(--panel-deep);
+    --win-border: none;
+    --win-shadow: 0 0 24px rgba(255,149,0,0.8);
+    --dice-bg: #c9d4e0;
+    --dice-color: var(--panel-deep);
+    --dice-shadow: 0 0 0 3px var(--accent), 0 0 20px rgba(255,214,10,0.4);
+    --pc-selected-shadow: 0 0 14px rgba(255,149,0,0.7);
+    --a11y-state-bg: var(--border);
+    --a11y-state-color: var(--text-muted);
+    --player-row-bg: rgba(255,255,255,0.05);
+    --player-row-active-bg: rgba(255,214,10,0.12);
+    --player-row-active-shadow: 0 0 12px rgba(255,214,10,0.4);
+    --ppos-color: var(--accent);
+    --battery-bg: #2d3748;
+    --battery-shadow: 0 0 18px 5px rgba(255,214,10,0.35);
+    --battery-border: 2px solid #1a202c;
+    --wire-shadow: #3d4557;
+    --wire-main: #6b7894;
+    --bulb-glow-opacity: 0.5;
+    --modal-backdrop-bg: rgba(5,8,15,0.85);
+    --star-number-color: #ffffff;
+    --star-number-shadow: 0 1px 3px rgba(0,0,0,0.9);
+  }
+
+  body.calm-mode .bulb-body { box-shadow: 0 0 5px 1px var(--glow-color) !important; }
+  body.calm-mode .bulb-glow { opacity: 0.25 !important; }
+  body.calm-mode .battery { box-shadow: 0 0 5px 1px rgba(230,168,0,0.2) !important; }
+  body.calm-mode .dice { box-shadow: 0 0 0 3px var(--accent) !important; }
+  body.calm-mode .token { filter: drop-shadow(0 0 2px var(--star-color)) !important; }
+  body.calm-mode .token.active {
+    filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 6px var(--star-color)) !important;
+    animation: none !important;
+  }
+  body.calm-mode .surprise-gift { animation: none !important; }
+  body.calm-mode .title { text-shadow: 0 2px 4px rgba(0,0,0,0.15) !important; }
+  body.calm-mode .cell.current-cell .filament::before,
+  body.calm-mode .cell.current-cell .filament::after,
+  body.calm-mode .cell.target-cell .filament::before,
+  body.calm-mode .cell.target-cell .filament::after {
+    box-shadow: 0 0 5px 2px var(--accent) !important;
+  }
+
+  body.no-anim *,
+  body.no-anim *::before,
+  body.no-anim *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 30%, var(--bg-main), var(--bg-deep) 70%);
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+    font-size: var(--font-base);
+    padding: 20px;
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .game-area {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .board-wrap {
+    position: relative;
+    width: 720px;
+    max-width: 100%;
+    background: var(--panel);
+    border: 10px solid var(--panel);
+    border-radius: 22px;
+    box-shadow: var(--board-shadow);
+    padding: 20px 20px 14px;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--title-color);
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+    text-shadow: var(--title-shadow);
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .board {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 0;
+    aspect-ratio: 1 / 1;
+    background: var(--board-bg);
+    border-radius: 14px;
+    padding: 12px;
+    border: 2px solid var(--board-border);
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    cursor: pointer;
+    transition: transform 0.15s;
+    min-height: 110px;
+  }
+  .cell:hover, .cell:focus-visible { transform: scale(1.05); z-index: 10; }
+  .cell:focus-visible {
+    outline: 4px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 12px;
+  }
+
+  .bulb-wrap {
+    position: relative;
+    width: 72%;
+    max-width: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bulb-glow {
+    position: absolute;
+    top: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130%;
+    height: 78%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, var(--glow-color) 0%, transparent 70%);
+    opacity: var(--bulb-glow-opacity);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(2px);
+    transition: opacity 0.25s;
+  }
+
+  .bulb-body {
+    position: relative;
+    z-index: 1;
+    width: 70%;
+    aspect-ratio: 0.85 / 1;
+    border-radius: 50% 50% 42% 42% / 62% 62% 38% 38%;
+    background: var(--glass-bg);
+    box-shadow: 0 0 10px 3px var(--glow-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0;
+    transition: box-shadow 0.25s;
+  }
+
+  .bulb-base {
+    position: relative;
+    z-index: 2;
+    width: 48%;
+    height: 24%;
+    border-radius: 0 0 7px 7px;
+    background: repeating-linear-gradient(to bottom, #ffd60a 0 3px, #b8860b 3px 6px);
+    border: 1px solid #7a5a00;
+    margin-top: -2px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25), 0 0 6px rgba(255,214,10,0.25);
+  }
+  .bulb-base::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40%;
+    height: 5px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(180deg, #b8860b, #6b4e00);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .cell-num {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    background: rgba(0,0,0,0.55);
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    color: #fff;
+    font-weight: bold;
+  }
+
+  .filament {
+    position: absolute;
+    bottom: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46%;
+    height: 34%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .filament::before,
+  .filament::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 2px;
+    height: 100%;
+    background: rgba(255,255,255,0.5);
+    border-radius: 2px;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .filament::before { left: 30%; transform: rotate(10deg); transform-origin: bottom; }
+  .filament::after  { right: 30%; transform: rotate(-10deg); transform-origin: bottom; }
+
+  .cell:hover .filament::before,
+  .cell:hover .filament::after,
+  .cell:focus-visible .filament::before,
+  .cell:focus-visible .filament::after,
+  .cell.current-cell .filament::before,
+  .cell.current-cell .filament::after,
+  .cell.target-cell .filament::before,
+  .cell.target-cell .filament::after {
+    background: #fff8cc;
+    box-shadow: 0 0 6px 2px #ffd60a, 0 0 12px 3px rgba(255,214,10,0.5);
+  }
+  .cell:hover .bulb-glow,
+  .cell:focus-visible .bulb-glow,
+  .cell.current-cell .bulb-glow,
+  .cell.target-cell .bulb-glow { opacity: 0.6; }
+  .cell:hover .bulb-body,
+  .cell:focus-visible .bulb-body { box-shadow: 0 0 18px 6px var(--glow-color); }
+
+  .surprise-icon {
+    position: absolute;
+    bottom: 4px; right: 4px;
+    font-size: 18px;
+    z-index: 4;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.4));
+  }
+
+  .bulb-wrap.blue   { --glass-bg: #6a9ed1; --glow-color: rgba(106,158,209,0.45); }
+  .bulb-wrap.green  { --glass-bg: #6fbf8e; --glow-color: rgba(111,191,142,0.45); }
+  .bulb-wrap.red    { --glass-bg: #d1687e; --glow-color: rgba(209,104,126,0.45); }
+  .bulb-wrap.orange { --glass-bg: #e0a050; --glow-color: rgba(224,160,80,0.5); }
+
+  .battery-wrap {
+    position: relative;
+    width: 80%;
+    max-width: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .battery {
+    position: relative;
+    width: 100%;
+    height: 58%;
+    min-height: 54px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--battery-bg);
+    box-shadow: var(--battery-shadow);
+    border: var(--battery-border);
+  }
+  .battery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background: repeating-linear-gradient(90deg, transparent 0 12%, rgba(255,214,10,0.15) 12% 14%, transparent 14% 26%);
+    pointer-events: none;
+  }
+  .battery::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26%;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 3px 3px 0 0;
+    box-shadow: 0 0 6px rgba(230,168,0,0.6);
+  }
+  .battery-label {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+  }
+  .battery-plus { font-size: 17px; font-weight: 900; color: #ffd60a; text-shadow: 0 0 5px rgba(255,214,10,0.7); }
+  .battery-num { font-size: 18px; font-weight: 900; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
+  .battery-minus { font-size: 13px; font-weight: bold; color: #cbd5e0; }
+
+  .tokens {
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    justify-content: center;
+    z-index: 6;
+    pointer-events: none;
+  }
+  .token {
+    width: 36px;
+    height: 36px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--star-number-color);
+    font-weight: 900;
+    text-shadow: var(--star-number-shadow);
+    filter: drop-shadow(0 0 4px var(--star-color));
+  }
+  .token::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    background: var(--star-color, #ffd43b);
+    z-index: -1;
+  }
+  .token.p1 { --star-color: #e88a9a; }
+  .token.p2 { --star-color: #8ab8e6; }
+  .token.p3 { --star-color: #9ed4a8; }
+  .token.p4 { --star-color: #f0d98a; }
+  .token.active {
+    animation: tokBounce 0.7s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px var(--star-color));
+  }
+  @keyframes tokBounce {
+    from { transform: translateY(0) scale(1); }
+    to   { transform: translateY(-5px) scale(1.15); }
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 4px 1px currentColor;
+  }
+  .sw-blue   { background: #6a9ed1; color: #6a9ed1; }
+  .sw-green  { background: #6fbf8e; color: #6fbf8e; }
+  .sw-red    { background: #d1687e; color: #d1687e; }
+  .sw-orange { background: #e0a050; color: #e0a050; }
+
+  .sidebar {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 6px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--panel-shadow);
+    padding: 16px 18px;
+    color: var(--text-dim);
+    transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .panel h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: var(--title-color);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+  }
+
+  .player-count { display: flex; gap: 10px; justify-content: center; }
+  .pc-btn {
+    flex: 1;
+    min-height: var(--btn-min);
+    border: 3px solid var(--border-light);
+    background: var(--panel-deep);
+    border-radius: 12px;
+    padding: 10px 0;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pc-btn:hover, .pc-btn:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .pc-btn:focus-visible { box-shadow: 0 0 0 4px rgba(230,168,0,0.35); }
+  .pc-btn.selected {
+    background: var(--accent-orange);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: var(--pc-selected-shadow);
+  }
+
+  .players-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .player-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--player-row-bg);
+    border: 2px solid transparent;
+    font-size: 15px;
+    color: var(--text-dim);
+    transition: all 0.2s;
+  }
+  .player-row.active {
+    border-color: var(--accent);
+    background: var(--player-row-active-bg);
+    box-shadow: var(--player-row-active-shadow);
+  }
+  .player-row .dot {
+    width: 28px; height: 28px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--star-number-color);
+    text-shadow: var(--star-number-shadow);
+    flex-shrink: 0;
+  }
+  .player-row .dot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    background: var(--star-color, #ffd43b);
+    z-index: -1;
+  }
+  .player-row .pname { flex: 1; font-weight: bold; }
+  .player-row .ppos {
+    background: var(--border-light);
+    color: var(--ppos-color);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .dice-panel { text-align: center; }
+  .dice {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 12px;
+    border-radius: 16px;
+    background: var(--dice-bg);
+    box-shadow: var(--dice-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    font-weight: bold;
+    color: var(--dice-color);
+    font-family: 'Trebuchet MS', sans-serif;
+    user-select: none;
+  }
+  .dice.rolling { animation: diceShake 0.4s linear infinite; }
+  @keyframes diceShake {
+    0%   { transform: rotate(-8deg) scale(1); }
+    25%  { transform: rotate(8deg) scale(1.06); }
+    50%  { transform: rotate(-6deg) scale(1.02); }
+    75%  { transform: rotate(7deg) scale(1.05); }
+    100% { transform: rotate(-8deg) scale(1); }
+  }
+
+  .roll-btn {
+    width: 100%;
+    min-height: 56px;
+    background: var(--accent-orange);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(240,140,0,0.35);
+    transition: transform 0.1s;
+    letter-spacing: 0.5px;
+  }
+  .roll-btn:hover:not(:disabled), .roll-btn:focus-visible:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 20px rgba(240,140,0,0.55); outline: none; }
+  .roll-btn:focus-visible { box-shadow: 0 0 0 4px rgba(230,168,0,0.4), 0 0 20px rgba(240,140,0,0.55); }
+  .roll-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+
+  .turn-info {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--text-dim);
+    font-weight: bold;
+    min-height: 40px;
+    line-height: 1.4;
+  }
+
+  .win-banner {
+    display: none;
+    margin-top: 12px;
+    background: var(--win-bg);
+    color: var(--win-color);
+    border: var(--win-border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: var(--win-shadow);
+  }
+  .win-banner.show { display: block; animation: pop 0.4s ease-out; }
+  @keyframes pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .a11y-panel { display: flex; flex-direction: column; gap: 10px; }
+  .a11y-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: var(--btn-min);
+    padding: 10px 14px;
+    background: var(--panel-deep);
+    border: 3px solid var(--border-light);
+    border-radius: 12px;
+    color: var(--text-dim);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    text-align: left;
+  }
+  .a11y-toggle:hover, .a11y-toggle:focus-visible { border-color: var(--accent); outline: none; }
+  .a11y-toggle:focus-visible { box-shadow: 0 0 0 4px rgba(230,168,0,0.35); }
+  .a11y-toggle .state {
+    background: var(--a11y-state-bg);
+    color: var(--a11y-state-color);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 13px;
+    min-width: 54px;
+    text-align: center;
+  }
+  .a11y-toggle.on { border-color: var(--accent); }
+  .a11y-toggle.on .state { background: var(--accent); color: #fff; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--modal-backdrop-bg);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    width: 560px;
+    max-width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--modal-bg);
+    border-radius: 18px;
+    box-shadow: var(--modal-shadow);
+    color: var(--text);
+    animation: modalPop 0.25s ease-out;
+  }
+  @keyframes modalPop {
+    from { transform: scale(0.9); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-head {
+    background: var(--modal-head-bg);
+    color: var(--modal-head-color);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: var(--modal-head-border);
+    position: sticky;
+    top: 0;
+  }
+  .modal-head .type {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .modal-head .type .badge {
+    background: rgba(230,168,0,0.15);
+    border: 1px solid rgba(230,168,0,0.5);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+  .close-btn {
+    background: var(--close-bg);
+    border: none;
+    color: var(--close-color);
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .close-btn:hover, .close-btn:focus-visible { background: var(--close-hover); outline: none; }
+  .close-btn:focus-visible { box-shadow: 0 0 0 4px rgba(230,168,0,0.4); }
+
+  .modal-body { padding: 20px 22px 22px; }
+  .question-text {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--q-color);
+    margin-bottom: 18px;
+    font-weight: 700;
+  }
+
+  .answers { display: grid; gap: 12px; }
+  .answer-btn {
+    text-align: left;
+    border: 3px solid var(--border-light);
+    background: var(--answer-bg);
+    border-radius: 12px;
+    padding: 14px 18px;
+    min-height: 56px;
+    font-size: 17px;
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .answer-btn .letter {
+    background: var(--answer-letter-bg);
+    color: var(--answer-letter-color);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .answer-btn:hover:not(:disabled), .answer-btn:focus-visible:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--answer-hover-bg);
+    outline: none;
+  }
+  .answer-btn:focus-visible { box-shadow: 0 0 0 4px rgba(230,168,0,0.35); }
+  .answer-btn.correct { border-color: #2e9e5b; background: var(--feedback-ok-bg); color: var(--feedback-ok-color); }
+  .answer-btn.correct .letter { background: #2e9e5b; color: #fff; }
+  .answer-btn.wrong { border-color: #e63946; background: var(--feedback-no-bg); color: var(--feedback-no-color); }
+  .answer-btn.wrong .letter { background: #e63946; color: #fff; }
+  .answer-btn:disabled { cursor: default; }
+
+  .feedback {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--feedback-ok-bg); border-left: 5px solid #2e9e5b; color: var(--feedback-ok-color); }
+  .feedback.no { background: var(--feedback-no-bg); border-left: 5px solid var(--accent-orange); color: var(--feedback-no-color); }
+  .feedback b { display: block; margin-bottom: 4px; font-size: 17px; }
+
+  .move-info {
+    margin-top: 14px;
+    font-size: 16px;
+    text-align: center;
+    color: var(--move-info-color);
+    font-weight: bold;
+    min-height: 22px;
+  }
+
+  .modal-foot { display: flex; justify-content: stretch; padding: 0 22px 22px; }
+  .ok-btn {
+    flex: 1;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 26px;
+    min-height: 56px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 0 10px rgba(230,168,0,0.3);
+    transition: transform 0.1s;
+  }
+  .ok-btn:hover:not(:disabled), .ok-btn:focus-visible:not(:disabled) { transform: translateY(-1px); outline: none; }
+  .ok-btn:focus-visible { box-shadow: 0 0 0 4px rgba(230,168,0,0.4), 0 0 10px rgba(230,168,0,0.3); }
+  .ok-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+
+  .surprise-modal { box-shadow: 0 0 0 4px #c9184a, 0 20px 60px rgba(30,50,80,0.35); }
+  body.dark-theme .surprise-modal { box-shadow: 0 0 0 4px #c9184a, 0 20px 60px rgba(0,0,0,0.8); }
+  .surprise-modal .modal-head { background: #ffe1e6; color: #7a0e2e; border-bottom-color: #c9184a; }
+  body.dark-theme .surprise-modal .modal-head { background: #c9184a; color: #fff; }
+  .surprise-modal .close-btn { color: #7a0e2e; }
+  body.dark-theme .surprise-modal .close-btn { color: #fff; }
+  .surprise-box { text-align: center; padding: 6px 0 4px; }
+  .surprise-gift {
+    font-size: 56px;
+    display: block;
+    animation: bounce 0.9s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 10px rgba(201,24,74,0.3));
+  }
+  @keyframes bounce {
+    from { transform: translateY(0) scale(1); }
+    to   { transform: translateY(-8px) scale(1.08); }
+  }
+  .surprise-title { font-size: 16px; color: #7a0e2e; margin: 8px 0 14px; font-weight: 600; }
+  body.dark-theme .surprise-title { color: #ffb3c1; }
+  .surprise-die {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 8px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: bold;
+    color: #fff;
+    background: #c9184a;
+    box-shadow: 0 0 18px rgba(201,24,74,0.4);
+  }
+  .surprise-die.rolling { animation: diceShake 0.4s linear infinite; }
+  .surprise-die.pos { background: #1f9e5b; box-shadow: 0 0 18px rgba(31,158,91,0.5); }
+  .surprise-die.neg { background: #d63b00; box-shadow: 0 0 18px rgba(214,59,0,0.5); }
+  .surprise-die.zero { background: #5b6779; box-shadow: 0 0 18px rgba(91,103,121,0.5); }
+
+  .surprise-result {
+    font-size: 18px;
+    font-weight: bold;
+    color: #7a0e2e;
+    min-height: 28px;
+    margin-top: 10px;
+  }
+  body.dark-theme .surprise-result { color: #ffb3c1; }
+  .surprise-result.pos { color: #0b5c39; }
+  body.dark-theme .surprise-result.pos { color: #8be0a8; }
+  .surprise-result.neg { color: #a4161a; }
+  body.dark-theme .surprise-result.neg { color: #ffb3c1; }
+  .surprise-result.zero { color: var(--text-muted); }
+
+  .surprise-roll-btn {
+    background: #c9184a;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 34px;
+    min-height: 56px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 0 12px rgba(201,24,74,0.35);
+    transition: transform 0.1s;
+    margin-top: 10px;
+  }
+  .surprise-roll-btn:hover:not(:disabled), .surprise-roll-btn:focus-visible:not(:disabled) { transform: translateY(-1px); outline: none; }
+  .surprise-roll-btn:focus-visible { box-shadow: 0 0 0 4px rgba(230,168,0,0.4), 0 0 18px rgba(201,24,74,0.6); }
+  .surprise-roll-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+  .cell.current-cell .bulb-body,
+  .cell.current-cell .battery {
+    box-shadow: 0 0 0 4px #fff, 0 0 18px 6px var(--glow-color, rgba(230,168,0,0.6)) !important;
+  }
+  .cell.target-cell .bulb-body {
+    box-shadow: 0 0 0 4px var(--accent), 0 0 16px 5px var(--glow-color) !important;
+  }
+
+  @media (max-width: 1050px) {
+    .sidebar { width: 100%; max-width: 720px; flex-direction: row; flex-wrap: wrap; }
+    .sidebar .panel { flex: 1; min-width: 220px; }
+  }
+  @media (max-width: 600px) {
+    body { padding: 10px; font-size: 16px; }
+    .title { font-size: 19px; }
+    .subtitle { font-size: 12px; }
+    .board-wrap { padding: 12px 12px 10px; border-width: 6px; }
+    .cell { min-height: 66px; }
+    .cell-num { width: 24px; height: 24px; font-size: 13px; }
+    .bulb-wrap { max-width: 64px; }
+    .token { width: 28px; height: 28px; font-size: 14px; }
+    .battery-wrap { max-width: 76px; }
+    .battery-plus { font-size: 14px; }
+    .battery-num { font-size: 15px; }
+    .battery-minus { font-size: 11px; }
+    .legend { font-size: 12px; gap: 6px 12px; }
+    .modal { width: 100%; }
+    .question-text { font-size: 17px; }
+    .answer-btn { font-size: 16px; padding: 12px 14px; min-height: 52px; }
+    .answer-btn .letter { width: 32px; height: 32px; font-size: 14px; }
+    .sidebar { gap: 12px; }
+    .panel { padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="game-area">
+  <div class="board-wrap">
+    <div class="title">⚡ Электрическая цепь ⚡</div>
+    <div class="subtitle">Змеи и лестницы · Закон Ома · 8 класс</div>
+    <div class="board" id="board" role="grid" aria-label="Игровое поле 5 на 5 клеток">
+      <svg class="wires" id="wires" viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <svg class="overlay" id="overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+    <div class="legend">
+      <span><i class="swatch sw-blue"></i> обычная</span>
+      <span><i class="swatch sw-green"></i> провод ↑</span>
+      <span><i class="swatch sw-red"></i> провод ↓</span>
+      <span><i class="swatch sw-orange"></i> 🎁 сюрприз</span>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="panel">
+      <h3>👥 Игроки</h3>
+      <div class="player-count" id="playerCount" role="group" aria-label="Количество игроков">
+        <button class="pc-btn" data-count="2" aria-label="2 игрока">2</button>
+        <button class="pc-btn selected" data-count="3" aria-label="3 игрока">3</button>
+        <button class="pc-btn" data-count="4" aria-label="4 игрока">4</button>
+      </div>
+      <div class="players-list" id="playersList" role="list"></div>
+    </div>
+
+    <div class="panel dice-panel">
+      <h3>🎲 Кубик</h3>
+      <div class="dice" id="dice" aria-live="polite" aria-label="Значение кубика">?</div>
+      <button class="roll-btn" id="rollBtn">Бросить кубик</button>
+      <div class="turn-info" id="turnInfo" aria-live="polite">Ход игрока 1</div>
+      <div class="win-banner" id="winBanner" role="status"></div>
+    </div>
+
+    <div class="panel">
+      <h3>⚙️ Доступность</h3>
+      <div class="a11y-panel">
+        <button class="a11y-toggle" id="toggleTheme" aria-pressed="false">
+          <span>Тёмная тема</span>
+          <span class="state">Выкл</span>
+        </button>
+        <button class="a11y-toggle" id="toggleCalm" aria-pressed="false">
+          <span>Спокойное поле</span>
+          <span class="state">Выкл</span>
+        </button>
+        <button class="a11y-toggle" id="toggleAnim" aria-pressed="true">
+          <span>Анимации</span>
+          <span class="state">Вкл</span>
+        </button>
+        <button class="a11y-toggle" id="toggleTTS" aria-pressed="false">
+          <span>Озвучивание вопросов</span>
+          <span class="state">Выкл</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА ВОПРОСА -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="questionText">
+    <div class="modal-head">
+      <div class="type" id="modalType">Вопрос</div>
+      <button class="close-btn" id="closeBtn" aria-label="Закрыть окно вопроса">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="question-text" id="questionText"></div>
+      <div class="answers" id="answers" role="group" aria-label="Варианты ответа"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="move-info" id="moveInfo"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="ok-btn" id="okBtn" disabled>Далее</button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА СЮРПРИЗА -->
+<div class="modal-backdrop" id="surpriseBackdrop">
+  <div class="modal surprise-modal" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
+    <div class="modal-head">
+      <div class="type"><span class="badge">🎁 Сюрприз</span> <span id="surpriseCellLabel"></span></div>
+      <button class="close-btn" id="surpriseCloseBtn" aria-label="Закрыть окно сюрприза">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="surprise-box">
+        <span class="surprise-gift" aria-hidden="true">🎁</span>
+        <div class="surprise-title" id="surpriseTitle">Бросьте кубик сюрприза!</div>
+        <div class="surprise-die" id="surpriseDie" aria-live="polite">?</div>
+        <div class="surprise-result" id="surpriseResult" aria-live="polite"></div>
+        <button class="surprise-roll-btn" id="sRollBtn">🎲 Бросить</button>
+      </div>
+      <div class="move-info" id="surpriseMoveInfo"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="ok-btn" id="surpriseOkBtn" disabled>Готово</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ НАСТРОЙКИ ============ */
+const SIZE = 5;
+const TOTAL = SIZE * SIZE;
+
+const LADDERS = [
+  { from: 3,  to: 11 },
+  { from: 8,  to: 15 },
+  { from: 14, to: 22 },
+  { from: 18, to: 24 }
+];
+const SLIDES = [
+  { from: 10, to: 4 },
+  { from: 17, to: 9 },
+  { from: 23, to: 16 }
+];
+const SURPRISES = [6, 12, 19, 21];
+const SURPRISE_STEPS = [0, -1, -2, +1, +2];
+
+const CELL_COLORS = {
+  1:'battery', 2:'blue', 3:'green', 4:'blue', 5:'blue',
+  6:'orange', 7:'blue', 8:'green', 9:'blue', 10:'red',
+  11:'blue', 12:'orange', 13:'blue', 14:'green', 15:'blue',
+  16:'blue', 17:'red', 18:'green', 19:'orange', 20:'blue',
+  21:'orange', 22:'blue', 23:'red', 24:'blue', 25:'blue'
+};
+
+const QUESTIONS = {
+  3:  { type:'ladder', q:'Напряжение на участке цепи 12 В, сопротивление 4 Ом. Чему равна сила тока?',
+        options:['3 А','48 А','0,33 А','8 А'], correct:0, explain:'I = U / R = 12 / 4 = 3 А.' },
+  8:  { type:'ladder', q:'При увеличении напряжения в 2 раза сила тока (R неизменно)…',
+        options:['уменьшится в 2 раза','увеличится в 2 раза','не изменится','увеличится в 4 раза'], correct:1,
+        explain:'I = U/R: сила тока прямо пропорциональна напряжению — увеличится в 2 раза.' },
+  14: { type:'ladder', q:'Через лампу проходит ток 0,5 А при напряжении 6 В. Каково сопротивление лампы?',
+        options:['3 Ом','12 Ом','0,08 Ом','6,5 Ом'], correct:1, explain:'R = U / I = 6 / 0,5 = 12 Ом.' },
+  18: { type:'ladder', q:'В каких единицах измеряется сила тока?',
+        options:['Вольт (В)','Ом (Ом)','Ампер (А)','Кулон (Кл)'], correct:2,
+        explain:'Сила тока — в амперах (А), напряжение — в вольтах (В), сопротивление — в омах (Ом).' },
+  10: { type:'slide', q:'Сопротивление резистора 20 Ом, сила тока 0,3 А. Каково напряжение?',
+        options:['6 В','60 В','0,015 В','20,3 В'], correct:0, explain:'U = I · R = 0,3 · 20 = 6 В.' },
+  17: { type:'slide', q:'При увеличении сопротивления в 3 раза сила тока (U неизменно)…',
+        options:['увеличится в 3 раза','уменьшится в 3 раза','не изменится','увеличится в 9 раз'], correct:1,
+        explain:'I = U/R: сила тока обратно пропорциональна сопротивлению — уменьшится в 3 раза.' },
+  23: { type:'slide', q:'Запишите формулу закона Ома для участка цепи.',
+        options:['I = U · R','I = U / R','I = R / U','U = I / R'], correct:1,
+        explain:'Закон Ома: I = U / R, где I — сила тока, U — напряжение, R — сопротивление.' }
+};
+
+const PLAYER_COLORS = ['p1','p2','p3','p4'];
+const PLAYER_NAMES  = ['Красный','Синий','Зелёный','Жёлтый'];
+
+const a11y = { calmMode: false, animations: true, tts: false, darkTheme: false };
+
+function applyA11ySettings() {
+  document.body.classList.toggle('calm-mode', a11y.calmMode);
+  document.body.classList.toggle('no-anim', !a11y.animations);
+  document.body.classList.toggle('dark-theme', a11y.darkTheme);
+  redrawWires();
+}
+
+let playerCount = 3;
+let players = [];
+let currentPlayer = 0;
+let rolling = false;
+let gameOver = false;
+
+function initPlayers(count) {
+  playerCount = count;
+  players = [];
+  for (let i = 0; i < count; i++) {
+    players.push({ id:i, pos:1, color:PLAYER_COLORS[i], name:PLAYER_NAMES[i] });
+  }
+  currentPlayer = 0;
+  gameOver = false;
+  rolling = false;
+  document.getElementById('winBanner').classList.remove('show');
+  renderPlayers();
+  renderTokens();
+  updateTurnInfo();
+  document.getElementById('dice').textContent = '?';
+  document.getElementById('rollBtn').disabled = false;
+  highlightCells();
+}
+
+function getGridPos(num) {
+  const row = Math.floor((num - 1) / SIZE);
+  const colInRow = (num - 1) % SIZE;
+  const col = (row % 2 === 0) ? colInRow : SIZE - 1 - colInRow;
+  const gridRow = SIZE - 1 - row;
+  return { row: gridRow, col };
+}
+
+const PAD = 12;
+const BOARD_INNER = 500 - PAD * 2;
+const CELL_STEP = BOARD_INNER / SIZE;
+
+function cellCenterXY(num) {
+  const { row, col } = getGridPos(num);
+  return {
+    x: PAD + col * CELL_STEP + CELL_STEP / 2,
+    y: PAD + row * CELL_STEP + CELL_STEP / 2
+  };
+}
+function cellCenter(num) {
+  const { row, col } = getGridPos(num);
+  const cellW = 100 / SIZE;
+  return { x: col * cellW + cellW / 2, y: row * cellW + cellW / 2 };
+}
+
+const board = document.getElementById('board');
+const overlay = document.getElementById('overlay');
+const wires = document.getElementById('wires');
+const cellEls = {};
+
+for (let n = 1; n <= TOTAL; n++) {
+  const { row, col } = getGridPos(n);
+  const cell = document.createElement('div');
+  cell.className = 'cell';
+  cell.style.gridRow = row + 1;
+  cell.style.gridColumn = col + 1;
+  cell.setAttribute('role', 'gridcell');
+  cell.setAttribute('tabindex', '-1');
+  cell.dataset.num = n;
+
+  const color = CELL_COLORS[n] || 'blue';
+
+  let cellLabel = `Клетка ${n}`;
+  if (color === 'battery') cellLabel += ', батарейка';
+  else if (color === 'green') cellLabel += ', провод-лестница вверх';
+  else if (color === 'red') cellLabel += ', провод-горка вниз';
+  else if (color === 'orange') cellLabel += ', сюрприз';
+  cell.setAttribute('aria-label', cellLabel);
+
+  if (color === 'battery') {
+    const bwrap = document.createElement('div');
+    bwrap.className = 'battery-wrap';
+    const bat = document.createElement('div');
+    bat.className = 'battery';
+    const label = document.createElement('div');
+    label.className = 'battery-label';
+    label.innerHTML = `
+      <span class="battery-plus" aria-hidden="true">+</span>
+      <span class="battery-num">1</span>
+      <span class="battery-minus" aria-hidden="true">−</span>
+    `;
+    bat.appendChild(label);
+    bwrap.appendChild(bat);
+    cell.appendChild(bwrap);
+  } else {
+    const bwrap = document.createElement('div');
+    bwrap.className = 'bulb-wrap ' + color;
+
+    const glow = document.createElement('div');
+    glow.className = 'bulb-glow';
+
+    const body = document.createElement('div');
+    body.className = 'bulb-body';
+
+    const filament = document.createElement('div');
+    filament.className = 'filament';
+    body.appendChild(filament);
+
+    const num = document.createElement('div');
+    num.className = 'cell-num';
+    num.textContent = n;
+    num.setAttribute('aria-hidden', 'true');
+    body.appendChild(num);
+
+    const base = document.createElement('div');
+    base.className = 'bulb-base';
+
+    bwrap.appendChild(glow);
+    bwrap.appendChild(body);
+    bwrap.appendChild(base);
+    cell.appendChild(bwrap);
+  }
+
+  const tokens = document.createElement('div');
+  tokens.className = 'tokens';
+  tokens.id = 'tokens-' + n;
+  tokens.setAttribute('aria-hidden', 'true');
+  cell.appendChild(tokens);
+
+  board.appendChild(cell);
+  cellEls[n] = cell;
+}
+
+/* ============ SVG-ХЕЛПЕРЫ ============ */
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function makeSVG(tag, attrs, parent) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  parent.appendChild(el);
+  return el;
+}
+
+function getWireColors() {
+  const style = getComputedStyle(document.body);
+  return {
+    shadow: style.getPropertyValue('--wire-shadow').trim() || '#b8c8dd',
+    main: style.getPropertyValue('--wire-main').trim() || '#8fa8c4'
+  };
+}
+
+function redrawWires() {
+  wires.innerHTML = '';
+  overlay.innerHTML = '';
+  const colors = getWireColors();
+
+  for (let n = 1; n < TOTAL; n++) {
+    const a = cellCenterXY(n);
+    const b = cellCenterXY(n + 1);
+    makeSVG('line', { x1:a.x, y1:a.y, x2:b.x, y2:b.y, stroke: colors.shadow, 'stroke-width':8, 'stroke-linecap':'round' }, wires);
+    makeSVG('line', { x1:a.x, y1:a.y, x2:b.x, y2:b.y, stroke: colors.main, 'stroke-width':2.5, 'stroke-linecap':'round', opacity:0.8 }, wires);
+  }
+
+  LADDERS.forEach(l => drawLadderWire(l.from, l.to));
+  SLIDES.forEach(s => drawSlideWire(s.from, s.to));
+}
+
+/* ============ ЛЕСТНИЦА (зелёный провод со стрелками, толщина 3/1.4) ============ */
+function drawLadderWire(from, to) {
+  const a = cellCenter(from);
+  const b = cellCenter(to);
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len, ny = dx / len;
+  const bend = len * 0.18;
+  const c1x = mx + nx * bend, c1y = my + ny * bend;
+  const d = `M ${a.x} ${a.y} Q ${c1x} ${c1y} ${b.x} ${b.y}`;
+
+  makeSVG('path', { d, fill:'none', stroke:'rgba(0,0,0,0.25)', 'stroke-width':2.5, 'stroke-linecap':'round' }, overlay);
+  makeSVG('path', { d, fill:'none', stroke:'#1f7a43', 'stroke-width':1.8, 'stroke-linecap':'round' }, overlay);
+  makeSVG('path', { d, fill:'none', stroke:'#8be0a8', 'stroke-width':0.8, 'stroke-linecap':'round' }, overlay);
+
+  drawArrowsAlongCurve(a, {x:c1x,y:c1y}, b, '#8be0a8', '#1f7a43', 2, 0.5);
+}
+
+/* ============ ГОРКА (красный провод со стрелками, ТОНЬШЕ) ============ */
+function drawSlideWire(from, to) {
+  const a = cellCenter(from);
+  const b = cellCenter(to);
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len, ny = dx / len;
+  const bend = len * 0.22;
+  const c1x = mx + nx * bend, c1y = my + ny * bend;
+  const d = `M ${a.x} ${a.y} Q ${c1x} ${c1y} ${b.x} ${b.y}`;
+
+  /* Тень тоньше: 3 вместо 4.5 */
+  makeSVG('path', { d, fill:'none', stroke:'rgba(0,0,0,0.2)', 'stroke-width':2.5, 'stroke-linecap':'round' }, overlay);
+  /* Основной провод тоньше: 1.8 вместо 3 */
+  makeSVG('path', { d, fill:'none', stroke:'#7a0e2e', 'stroke-width':1.8, 'stroke-linecap':'round' }, overlay);
+  /* Светлая жила тоньше: 0.8 вместо 1.4 */
+  makeSVG('path', { d, fill:'none', stroke:'#ff8fa3', 'stroke-width':0.8, 'stroke-linecap':'round' }, overlay);
+
+  /* Стрелки чуть меньше */
+  drawArrowsAlongCurve(a, {x:c1x,y:c1y}, b, '#ff8fa3', '#7a0e2e', 2, 0.5);
+}
+
+/* ============ СТРЕЛКИ ВДОЛЬ КРИВОЙ ============ */
+function drawArrowsAlongCurve(a, c, b, fillColor, strokeColor, count, sizeScale = 1) {
+  const s = sizeScale;
+  for (let i = 1; i <= count; i++) {
+    const t = i / (count + 1);
+    const px = (1-t)*(1-t)*a.x + 2*(1-t)*t*c.x + t*t*b.x;
+    const py = (1-t)*(1-t)*a.y + 2*(1-t)*t*c.y + t*t*b.y;
+    const dx = 2*(1-t)*(c.x - a.x) + 2*t*(b.x - c.x);
+    const dy = 2*(1-t)*(c.y - a.y) + 2*t*(b.y - c.y);
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    const g = makeSVG('g', { transform: `translate(${px} ${py}) rotate(${ang})` }, overlay);
+    makeSVG('polygon', {
+      points: `${-2.2*s},${-2.6*s} ${3*s},0 ${-2.2*s},${2.6*s}`,
+      fill: fillColor,
+      stroke: strokeColor,
+      'stroke-width': 0.6,
+      'stroke-linejoin': 'round'
+    }, g);
+  }
+}
+
+/* ============ ПОДСВЕТКА ============ */
+function highlightCells() {
+  document.querySelectorAll('.cell.current-cell').forEach(c => c.classList.remove('current-cell'));
+  document.querySelectorAll('.cell.target-cell').forEach(c => c.classList.remove('target-cell'));
+  if (gameOver || players.length === 0) return;
+  const p = players[currentPlayer];
+  if (cellEls[p.pos]) cellEls[p.pos].classList.add('current-cell');
+}
+
+function highlightTarget(targetNum) {
+  document.querySelectorAll('.cell.target-cell').forEach(c => c.classList.remove('target-cell'));
+  if (cellEls[targetNum]) cellEls[targetNum].classList.add('target-cell');
+}
+
+function clearTarget() {
+  document.querySelectorAll('.cell.target-cell').forEach(c => c.classList.remove('target-cell'));
+}
+
+/* ============ ФИШКИ ============ */
+function renderTokens() {
+  document.querySelectorAll('.tokens').forEach(t => t.innerHTML = '');
+  players.forEach((p, idx) => {
+    const container = document.getElementById('tokens-' + p.pos);
+    if (!container) return;
+    const tok = document.createElement('div');
+    tok.className = 'token ' + p.color;
+    if (idx === currentPlayer && !gameOver) tok.classList.add('active');
+    tok.title = p.name;
+    tok.textContent = (idx + 1);
+    container.appendChild(tok);
+  });
+}
+
+/* ============ СПИСОК ИГРОКОВ ============ */
+function getStarColor(colorClass) {
+  switch (colorClass) {
+    case 'p1': return '#e88a9a';
+    case 'p2': return '#8ab8e6';
+    case 'p3': return '#9ed4a8';
+    case 'p4': return '#f0d98a';
+    default:   return '#f0d98a';
+  }
+}
+
+function renderPlayers() {
+  const list = document.getElementById('playersList');
+  list.innerHTML = '';
+  players.forEach((p, idx) => {
+    const row = document.createElement('div');
+    row.className = 'player-row' + (idx === currentPlayer && !gameOver ? ' active' : '');
+    row.setAttribute('role', 'listitem');
+    const dot = document.createElement('div');
+    dot.className = 'dot ' + p.color;
+    dot.style.setProperty('--star-color', getStarColor(p.color));
+    dot.textContent = (idx + 1);
+    const name = document.createElement('div');
+    name.className = 'pname';
+    name.textContent = p.name;
+    const pos = document.createElement('div');
+    pos.className = 'ppos';
+    pos.textContent = 'кл. ' + p.pos;
+    row.appendChild(dot);
+    row.appendChild(name);
+    row.appendChild(pos);
+    list.appendChild(row);
+  });
+}
+
+function updateTurnInfo() {
+  const info = document.getElementById('turnInfo');
+  if (gameOver) { info.textContent = 'Игра окончена!'; return; }
+  const p = players[currentPlayer];
+  info.innerHTML = `Ход: <span style="color:var(--title-color);font-weight:900">${p.name}</span> · клетка ${p.pos}`;
+}
+
+/* ============ ОЗВУЧИВАНИЕ ============ */
+function speak(text) {
+  if (!a11y.tts || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'ru-RU';
+  utter.rate = 0.9;
+  window.speechSynthesis.speak(utter);
+}
+
+/* ============ КУБИК ============ */
+const diceEl = document.getElementById('dice');
+const rollBtn = document.getElementById('rollBtn');
+
+function rollDice() {
+  if (rolling || gameOver) return;
+  rolling = true;
+  rollBtn.disabled = true;
+  diceEl.classList.add('rolling');
+
+  if (!a11y.animations) {
+    const value = Math.floor(Math.random() * 6) + 1;
+    diceEl.textContent = value;
+    diceEl.classList.remove('rolling');
+    movePlayer(value);
+    return;
+  }
+
+  let ticks = 0;
+  const interval = setInterval(() => {
+    diceEl.textContent = Math.floor(Math.random() * 6) + 1;
+    ticks++;
+    if (ticks > 10) {
+      clearInterval(interval);
+      const value = Math.floor(Math.random() * 6) + 1;
+      diceEl.textContent = value;
+      diceEl.classList.remove('rolling');
+      setTimeout(() => movePlayer(value), 350);
+    }
+  }, 80);
+}
+
+function movePlayer(steps) {
+  const p = players[currentPlayer];
+  let newPos = p.pos + steps;
+  if (newPos > TOTAL) newPos = TOTAL;
+
+  p.pos = newPos;
+  renderTokens();
+  renderPlayers();
+  highlightCells();
+
+  if (p.pos === TOTAL) { finishGame(p); return; }
+
+  const ladder = LADDERS.find(l => l.from === p.pos);
+  const slide  = SLIDES.find(s => s.from === p.pos);
+  const isSurprise = SURPRISES.includes(p.pos);
+
+  if (ladder || slide || isSurprise) {
+    const openFn = () => {
+      if (ladder || slide) openQuestion(p.pos);
+      else if (isSurprise) openSurprise(p.pos);
+    };
+    if (a11y.animations) setTimeout(openFn, 400);
+    else openFn();
+  } else {
+    endTurn();
+  }
+}
+
+function endTurn() {
+  if (gameOver) return;
+  clearTarget();
+  currentPlayer = (currentPlayer + 1) % playerCount;
+  rolling = false;
+  rollBtn.disabled = false;
+  renderPlayers();
+  renderTokens();
+  updateTurnInfo();
+  highlightCells();
+}
+
+function finishGame(winner) {
+  gameOver = true;
+  rolling = false;
+  rollBtn.disabled = true;
+  renderPlayers();
+  renderTokens();
+  updateTurnInfo();
+  clearTarget();
+  highlightCells();
+  const banner = document.getElementById('winBanner');
+  banner.classList.add('show');
+  banner.textContent = `🏆 Победил ${winner.name}! Клетка ${TOTAL}!`;
+  speak(`Победил игрок ${winner.name}!`);
+}
+
+/* ============ МОДАЛКА ВОПРОСА ============ */
+const backdrop   = document.getElementById('modalBackdrop');
+const modalType  = document.getElementById('modalType');
+const qText      = document.getElementById('questionText');
+const answersBox = document.getElementById('answers');
+const feedback   = document.getElementById('feedback');
+const moveInfo   = document.getElementById('moveInfo');
+const okBtn      = document.getElementById('okBtn');
+const closeBtn   = document.getElementById('closeBtn');
+
+let currentCellQ = null;
+let answered = false;
+
+function openQuestion(num) {
+  const q = QUESTIONS[num];
+  if (!q) { endTurn(); return; }
+  currentCellQ = num;
+  answered = false;
+
+  if (q.type === 'ladder') {
+    const l = LADDERS.find(x => x.from === num);
+    modalType.innerHTML = `<span class="badge">↑ Провод-лестница</span> Клетка ${num} → ${l ? l.to : '?'}`;
+    highlightTarget(l ? l.to : num);
+  } else {
+    const s = SLIDES.find(x => x.from === num);
+    modalType.innerHTML = `<span class="badge">↓ Провод-горка</span> Клетка ${num} → ${s ? s.to : '?'}`;
+    highlightTarget(s ? s.to : num);
+  }
+
+  qText.textContent = q.q;
+  answersBox.innerHTML = '';
+  feedback.className = 'feedback';
+  feedback.innerHTML = '';
+  moveInfo.textContent = '';
+  okBtn.disabled = true;
+  okBtn.textContent = 'Далее';
+
+  const letters = ['А','Б','В','Г'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.setAttribute('aria-label', `Вариант ${letters[i]}: ${opt}`);
+    btn.innerHTML = `<span class="letter" aria-hidden="true">${letters[i]}</span><span>${opt}</span>`;
+    btn.addEventListener('click', () => chooseAnswer(i, q));
+    answersBox.appendChild(btn);
+  });
+
+  backdrop.classList.add('open');
+  setTimeout(() => okBtn.focus(), 50);
+  speak(q.q);
+}
+
+function chooseAnswer(index, q) {
+  if (answered) return;
+  answered = true;
+  const btns = answersBox.querySelectorAll('.answer-btn');
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.correct) b.classList.add('correct');
+    if (i === index && index !== q.correct) b.classList.add('wrong');
+  });
+
+  const isRight = index === q.correct;
+  feedback.className = 'feedback show ' + (isRight ? 'ok' : 'no');
+  feedback.innerHTML = `<b>${isRight ? '✅ Верно!' : '💡 Почти! Давай посмотрим правило.'}</b>${q.explain}`;
+
+  const p = players[currentPlayer];
+  if (q.type === 'ladder') {
+    const l = LADDERS.find(x => x.from === currentCellQ);
+    if (isRight) {
+      p.pos = l.to;
+      moveInfo.textContent = `Молодец! Поднимайся по проводу на клетку ${l.to}.`;
+      highlightTarget(l.to);
+    } else {
+      moveInfo.textContent = `Оставайся на клетке ${currentCellQ} (провод не сработал).`;
+      clearTarget();
+    }
+  } else {
+    const s = SLIDES.find(x => x.from === currentCellQ);
+    if (isRight) {
+      moveInfo.textContent = `Правильно! Провод-горка не страшна — оставайся на клетке ${currentCellQ}.`;
+      clearTarget();
+    } else {
+      p.pos = s.to;
+      moveInfo.textContent = `Спускаемся по проводу на клетку ${s.to}.`;
+      highlightTarget(s.to);
+    }
+  }
+
+  renderTokens();
+  renderPlayers();
+  highlightCells();
+
+  if (p.pos === TOTAL) setTimeout(() => finishGame(p), 600);
+  okBtn.disabled = false;
+  speak(moveInfo.textContent);
+}
+
+function closeQuestionModal() {
+  backdrop.classList.remove('open');
+  clearTarget();
+  if (gameOver) return;
+  if (players[currentPlayer].pos === TOTAL) {
+    finishGame(players[currentPlayer]);
+    return;
+  }
+  endTurn();
+}
+
+okBtn.addEventListener('click', closeQuestionModal);
+closeBtn.addEventListener('click', closeQuestionModal);
+backdrop.addEventListener('click', (e) => {
+  if (e.target === backdrop) closeQuestionModal();
+});
+
+/* ============ МОДАЛКА СЮРПРИЗА ============ */
+const surpriseBackdrop = document.getElementById('surpriseBackdrop');
+const surpriseCellLabel = document.getElementById('surpriseCellLabel');
+const surpriseDie      = document.getElementById('surpriseDie');
+const surpriseResult   = document.getElementById('surpriseResult');
+const surpriseMoveInfo = document.getElementById('surpriseMoveInfo');
+const sRollBtn         = document.getElementById('sRollBtn');
+const surpriseOkBtn    = document.getElementById('surpriseOkBtn');
+const surpriseCloseBtn = document.getElementById('surpriseCloseBtn');
+
+let surpriseCell = null;
+let surpriseRolled = false;
+
+function openSurprise(num) {
+  surpriseCell = num;
+  surpriseRolled = false;
+  surpriseCellLabel.textContent = `Клетка ${num}`;
+  surpriseDie.textContent = '?';
+  surpriseDie.className = 'surprise-die';
+  surpriseResult.textContent = '';
+  surpriseResult.className = 'surprise-result';
+  surpriseMoveInfo.textContent = '';
+  sRollBtn.disabled = false;
+  surpriseOkBtn.disabled = true;
+  surpriseBackdrop.classList.add('open');
+  setTimeout(() => sRollBtn.focus(), 50);
+  speak('Сюрприз! Бросьте кубик сюрприза.');
+}
+
+function rollSurprise() {
+  if (surpriseRolled) return;
+  surpriseRolled = true;
+  sRollBtn.disabled = true;
+
+  if (!a11y.animations) {
+    finishSurpriseRoll();
+    return;
+  }
+
+  surpriseDie.classList.add('rolling');
+  surpriseDie.textContent = '🎲';
+
+  let ticks = 0;
+  const interval = setInterval(() => {
+    const tmp = SURPRISE_STEPS[Math.floor(Math.random() * SURPRISE_STEPS.length)];
+    surpriseDie.textContent = (tmp > 0 ? '+' : '') + tmp;
+    ticks++;
+    if (ticks > 10) {
+      clearInterval(interval);
+      finishSurpriseRoll();
+    }
+  }, 90);
+}
+
+function finishSurpriseRoll() {
+  surpriseDie.classList.remove('rolling');
+  const step = SURPRISE_STEPS[Math.floor(Math.random() * SURPRISE_STEPS.length)];
+  const sign = step > 0 ? '+' : '';
+  surpriseDie.textContent = sign + step;
+
+  let cls = 'surprise-die';
+  if (step > 0) cls += ' pos';
+  else if (step < 0) cls += ' neg';
+  else cls += ' zero';
+  surpriseDie.className = cls;
+
+  const p = players[currentPlayer];
+  let target = surpriseCell + step;
+  if (target < 1) target = 1;
+  if (target > TOTAL) target = TOTAL;
+
+  const resultCls = step > 0 ? 'pos' : step < 0 ? 'neg' : 'zero';
+  surpriseResult.className = 'surprise-result ' + resultCls;
+
+  if (step === 0) {
+    surpriseResult.textContent = '0 — остаёшься на месте!';
+    surpriseMoveInfo.textContent = `Клетка ${surpriseCell} — ни шагу.`;
+  } else if (step > 0) {
+    surpriseResult.textContent = `+${step} — вперёд на ${step} ${plural(step)}!`;
+    surpriseMoveInfo.textContent = `Переходи с клетки ${surpriseCell} на клетку ${target}.`;
+  } else {
+    surpriseResult.textContent = `${step} — назад на ${Math.abs(step)} ${plural(Math.abs(step))}!`;
+    surpriseMoveInfo.textContent = `Возвращайся с клетки ${surpriseCell} на клетку ${target}.`;
+  }
+
+  highlightTarget(target);
+  p.pos = target;
+  renderTokens();
+  renderPlayers();
+  highlightCells();
+
+  if (p.pos === TOTAL) setTimeout(() => finishGame(p), 500);
+  surpriseOkBtn.disabled = false;
+  speak(surpriseMoveInfo.textContent);
+}
+
+function plural(n) {
+  if (n === 1) return 'клетку';
+  if (n >= 2 && n <= 4) return 'клетки';
+  return 'клеток';
+}
+
+function closeSurpriseModal() {
+  surpriseBackdrop.classList.remove('open');
+  clearTarget();
+  if (gameOver) return;
+  if (players[currentPlayer].pos === TOTAL) {
+    finishGame(players[currentPlayer]);
+    return;
+  }
+  endTurn();
+}
+
+sRollBtn.addEventListener('click', rollSurprise);
+surpriseOkBtn.addEventListener('click', closeSurpriseModal);
+surpriseCloseBtn.addEventListener('click', closeSurpriseModal);
+surpriseBackdrop.addEventListener('click', (e) => {
+  if (e.target === surpriseBackdrop) closeSurpriseModal();
+});
+
+/* ============ КЛАВИАТУРА ============ */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (backdrop.classList.contains('open')) closeQuestionModal();
+    if (surpriseBackdrop.classList.contains('open')) closeSurpriseModal();
+  }
+  if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.classList?.contains('cell')) {
+    e.preventDefault();
+    document.activeElement.click();
+  }
+});
+
+/* ============ ВЫБОР ИГРОКОВ ============ */
+document.querySelectorAll('.pc-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const count = Number(btn.dataset.count);
+    if (count === playerCount && players.length > 0) return;
+    document.querySelectorAll('.pc-btn').forEach(b => {
+      b.classList.remove('selected');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    btn.classList.add('selected');
+    btn.setAttribute('aria-pressed', 'true');
+    initPlayers(count);
+  });
+});
+
+/* ============ НАСТРОЙКИ ДОСТУПНОСТИ ============ */
+const toggleTheme = document.getElementById('toggleTheme');
+const toggleCalm  = document.getElementById('toggleCalm');
+const toggleAnim  = document.getElementById('toggleAnim');
+const toggleTTS   = document.getElementById('toggleTTS');
+
+function updateToggle(btn, isOn, onText, offText) {
+  btn.classList.toggle('on', isOn);
+  btn.setAttribute('aria-pressed', String(isOn));
+  btn.querySelector('.state').textContent = isOn ? onText : offText;
+}
+
+toggleTheme.addEventListener('click', () => {
+  a11y.darkTheme = !a11y.darkTheme;
+  updateToggle(toggleTheme, a11y.darkTheme, 'Вкл', 'Выкл');
+  applyA11ySettings();
+});
+
+toggleCalm.addEventListener('click', () => {
+  a11y.calmMode = !a11y.calmMode;
+  updateToggle(toggleCalm, a11y.calmMode, 'Вкл', 'Выкл');
+  applyA11ySettings();
+});
+
+toggleAnim.addEventListener('click', () => {
+  a11y.animations = !a11y.animations;
+  updateToggle(toggleAnim, a11y.animations, 'Вкл', 'Выкл');
+  applyA11ySettings();
+});
+
+toggleTTS.addEventListener('click', () => {
+  a11y.tts = !a11y.tts;
+  updateToggle(toggleTTS, a11y.tts, 'Вкл', 'Выкл');
+  if (a11y.tts) {
+    speak('Озвучивание включено.');
+  } else if (window.speechSynthesis) {
+    window.speechSynthesis.cancel();
+  }
+});
+
+/* ============ КЛИКИ ПО КЛЕТКАМ ============ */
+Object.keys(QUESTIONS).forEach(num => {
+  const n = Number(num);
+  cellEls[n].addEventListener('click', () => openQuestion(n));
+  cellEls[n].setAttribute('tabindex', '0');
+  cellEls[n].setAttribute('role', 'button');
+});
+
+SURPRISES.forEach(num => {
+  cellEls[num].addEventListener('click', () => openSurprise(num));
+  cellEls[num].setAttribute('tabindex', '0');
+  cellEls[num].setAttribute('role', 'button');
+});
+
+rollBtn.addEventListener('click', rollDice);
+
+/* ============ СТАРТ ============ */
+applyA11ySettings();
+initPlayers(3);
+</script>
+</body>
+</html>
