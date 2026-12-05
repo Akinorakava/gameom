@@ -986,7 +986,95 @@
 </style>
 </head>
 <body>
+  /* === АДАПТАЦИЯ ПОД ТЕЛЕФОН === */
+  @media (max-width: 850px) {
+    .game-area {
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+    .sidebar {
+      width: 100%;
+      max-width: 100%;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .sidebar .panel {
+      flex: 1;
+      min-width: 45%; /* Панели становятся в 2 колонки */
+    }
+  }
 
+  @media (max-width: 600px) {
+    body { 
+      padding: 5px; /* Уменьшаем отступы тела */
+      font-size: 15px; 
+      align-items: flex-start; /* Чтобы не центрировать вертикально, если контент длинный */
+    }
+    
+    .board-wrap { 
+      padding: 8px; 
+      border-width: 4px; 
+      width: 100%; /* Поле занимает всю ширину */
+    }
+    
+    .title { font-size: 18px; margin-bottom: 0; }
+    .subtitle { font-size: 11px; margin-bottom: 8px; }
+    
+    /* Делаем клетки чуть меньше, но читаемыми */
+    .cell { min-height: 0; padding: 2px; } 
+    
+    /* Уменьшаем лампочки и батарейки пропорционально */
+    .bulb-wrap { max-width: 100%; }
+    .battery-wrap { max-width: 100%; }
+    
+    .cell-num { 
+      width: 20px; height: 20px; 
+      font-size: 11px; 
+      top: 2px; right: 2px; left: auto; transform: none; /* Номер в угол */
+    }
+
+    .token { 
+      width: 24px; height: 24px; 
+      font-size: 12px; 
+    }
+    
+    .legend { 
+      font-size: 11px; 
+      gap: 4px 8px; 
+      margin-top: 8px;
+    }
+    
+    .swatch { width: 12px; height: 12px; }
+
+    /* Боковая панель на телефоне */
+    .sidebar { gap: 10px; }
+    .panel { 
+      padding: 10px; 
+      border-width: 3px;
+    }
+    .panel h3 { font-size: 14px; margin-bottom: 8px; }
+    
+    /* Кнопки кубика и игроков */
+    .dice { width: 70px; height: 70px; font-size: 32px; }
+    .roll-btn { min-height: 48px; font-size: 16px; }
+    .pc-btn { min-height: 40px; font-size: 16px; }
+    
+    /* Модальные окна на весь экран */
+    .modal { 
+      width: 95%; 
+      max-height: 90vh;
+      border-radius: 12px;
+    }
+    .modal-body { padding: 15px; }
+    .question-text { font-size: 16px; }
+    .answer-btn { 
+      font-size: 15px; 
+      padding: 10px; 
+      min-height: 48px; /* Удобно для пальца */
+    }
+    .close-btn { width: 40px; height: 40px; font-size: 20px; }
+  }
 <div class="game-area">
   <div class="board-wrap">
     <div class="title">⚡ Электрическая цепь ⚡</div>
