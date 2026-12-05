@@ -962,31 +962,7 @@
     .sidebar { width: 100%; max-width: 720px; flex-direction: row; flex-wrap: wrap; }
     .sidebar .panel { flex: 1; min-width: 220px; }
   }
-  @media (max-width: 600px) {
-    body { padding: 10px; font-size: 16px; }
-    .title { font-size: 19px; }
-    .subtitle { font-size: 12px; }
-    .board-wrap { padding: 12px 12px 10px; border-width: 6px; }
-    .cell { min-height: 66px; }
-    .cell-num { width: 24px; height: 24px; font-size: 13px; }
-    .bulb-wrap { max-width: 64px; }
-    .token { width: 28px; height: 28px; font-size: 14px; }
-    .battery-wrap { max-width: 76px; }
-    .battery-plus { font-size: 14px; }
-    .battery-num { font-size: 15px; }
-    .battery-minus { font-size: 11px; }
-    .legend { font-size: 12px; gap: 6px 12px; }
-    .modal { width: 100%; }
-    .question-text { font-size: 17px; }
-    .answer-btn { font-size: 16px; padding: 12px 14px; min-height: 52px; }
-    .answer-btn .letter { width: 32px; height: 32px; font-size: 14px; }
-    .sidebar { gap: 12px; }
-    .panel { padding: 12px 14px; }
-  }
-</style>
-</head>
-<body>
-  /* === АДАПТАЦИЯ ПОД ТЕЛЕФОН === */
+    /* === АДАПТАЦИЯ ПОД ТЕЛЕФОН === */
   @media (max-width: 850px) {
     .game-area {
       flex-direction: column;
@@ -1075,6 +1051,32 @@
     }
     .close-btn { width: 40px; height: 40px; font-size: 20px; }
   }
+  @media (max-width: 600px) {
+    body { padding: 10px; font-size: 16px; }
+    .title { font-size: 19px; }
+    .subtitle { font-size: 12px; }
+    .board-wrap { padding: 12px 12px 10px; border-width: 6px; }
+    .cell { min-height: 66px; }
+    .cell-num { width: 24px; height: 24px; font-size: 13px; }
+    .bulb-wrap { max-width: 64px; }
+    .token { width: 28px; height: 28px; font-size: 14px; }
+    .battery-wrap { max-width: 76px; }
+    .battery-plus { font-size: 14px; }
+    .battery-num { font-size: 15px; }
+    .battery-minus { font-size: 11px; }
+    .legend { font-size: 12px; gap: 6px 12px; }
+    .modal { width: 100%; }
+    .question-text { font-size: 17px; }
+    .answer-btn { font-size: 16px; padding: 12px 14px; min-height: 52px; }
+    .answer-btn .letter { width: 32px; height: 32px; font-size: 14px; }
+    .sidebar { gap: 12px; }
+    .panel { padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+
 <div class="game-area">
   <div class="board-wrap">
     <div class="title">⚡ Электрическая цепь ⚡</div>
@@ -1953,6 +1955,12 @@ rollBtn.addEventListener('click', rollDice);
 /* ============ СТАРТ ============ */
 applyA11ySettings();
 initPlayers(3);
+// Перерисовываем провода при повороте экрана или изменении размера окна
+let resizeTimeout;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(redrawWires, 100);
+});
 </script>
 </body>
 </html>
